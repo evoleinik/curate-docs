@@ -34,7 +34,7 @@ case "$BRANCH" in
     feat/*|fix/*|refactor/*|feature/*)
         AHEAD=$(git rev-list --count main..HEAD 2>/dev/null || echo "0")
 
-        if [ "$AHEAD" -gt 2 ]; then
+        if [ "$AHEAD" -gt 0 ]; then
             # Must use "decision": "block" for reason to be visible
             jq -n --arg msg "📚 Feature branch '$BRANCH' has $AHEAD commits. Consider running /curate-docs to capture learnings." \
                '{"decision": "block", "reason": $msg}'
