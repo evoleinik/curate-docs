@@ -35,7 +35,7 @@ This skill captures that knowledge in the right place:
 
 ## Optional: Auto-Reminder Hook
 
-Get reminded to run `/curate-docs` after 3+ commits on a feature branch.
+Get reminded to run `/curate-docs` after commits on any branch.
 
 ### 1. Copy the hook script
 
@@ -65,8 +65,9 @@ chmod +x ~/.claude/hooks/post-commit-curate.sh
 ### How the hook works
 
 - Triggers after any `git commit` command
-- Checks if on feature branch (`feat/*`, `fix/*`, `refactor/*`)
-- If 3+ commits ahead of main, shows reminder
+- **Main/master branch**: counts commits made today
+- **Feature branches**: counts commits ahead of main
+- Shows reminder when there's work to potentially document
 - Uses `{"decision": "block", "reason": "..."}` format (required for PostToolUse visibility)
 
 ## License
