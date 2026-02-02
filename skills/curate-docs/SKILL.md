@@ -3,6 +3,9 @@ name: curate-docs
 description: Curate project documentation after completing a feature. Updates CLAUDE.md, creates/updates skills, and maintains docs/. Invoke after any significant work.
 ---
 
+> **Optional:** Get auto-reminded to run this after 3+ commits on feature branches.
+> [Set up the hook](https://github.com/evoleinik/curate-docs#optional-auto-reminder-hook)
+
 # Curate Documentation
 
 Run this after completing a feature to capture learnings for the next session.
