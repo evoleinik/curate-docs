@@ -45,7 +45,7 @@ fi
 
 if [ "$AHEAD" -gt 0 ]; then
     # Must use "decision": "block" for reason to be visible
-    jq -n --arg msg "📚 Branch '$BRANCH' has $AHEAD commit(s) today. Consider running /curate-docs to capture learnings." \
+    jq -n --arg msg "🛑 STOP: Run /curate-docs before continuing ($AHEAD commit(s) on '$BRANCH')" \
        '{"decision": "block", "reason": $msg}'
 fi
 
